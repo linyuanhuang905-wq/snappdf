@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; style-src 'self'; img-src 'self' blob: data:; font-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio PDF sin conexión | SnapPDF</title>
+<meta name="description" content="Combina, divide y organiza PDF o convierte imágenes en páginas sin subir tus archivos.">
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="canonical" href="https://linyuanhuang905-wq.github.io/snappdf/es/">
+<meta property="og:title" content="Estudio PDF sin conexión | SnapPDF">
+<meta property="og:description" content="Combina, divide y organiza PDF o convierte imágenes en páginas sin subir tus archivos.">
+<meta property="og:url" content="https://linyuanhuang905-wq.github.io/snappdf/es/">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="https://linyuanhuang905-wq.github.io/snappdf/">
+<link rel="alternate" hreflang="es" href="https://linyuanhuang905-wq.github.io/snappdf/es/">
+<link rel="alternate" hreflang="fr" href="https://linyuanhuang905-wq.github.io/snappdf/fr/">
+<link rel="alternate" hreflang="de" href="https://linyuanhuang905-wq.github.io/snappdf/de/">
+<link rel="alternate" hreflang="ja" href="https://linyuanhuang905-wq.github.io/snappdf/ja/">
+<link rel="alternate" hreflang="x-default" href="https://linyuanhuang905-wq.github.io/snappdf/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SnapPDF","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"es","url":"https://linyuanhuang905-wq.github.io/snappdf/es/","description":"Combina, divide y organiza PDF o convierte imágenes en páginas sin subir tus archivos."},{"@type":"FAQPage","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Cómo empiezo?","acceptedAnswer":{"@type":"Answer","text":"Prueba los dos PDF de ejemplo, mueve una tarjeta y descarga el resultado."}},{"@type":"Question","name":"¿Puedo mezclar formatos?","acceptedAnswer":{"@type":"Answer","text":"Sí. Puedes intercalar fotos JPG o PNG entre las páginas de tus PDF."}},{"@type":"Question","name":"¿Se envían mis archivos?","acceptedAnswer":{"@type":"Answer","text":"El navegador procesa todo localmente. Tras cargar el estudio puedes desconectarte."}},{"@type":"Question","name":"¿Puedo abrir un PDF protegido?","acceptedAnswer":{"@type":"Answer","text":"Usa una copia sin contraseña. El estudio no elimina el cifrado."}}]}]}</script>
+<script defer src="../assets/pdf-lib.min.js"></script>
+<script defer src="../assets/jszip.min.js"></script>
+<script defer src="../assets/engine.js"></script>
+<script defer src="../assets/samples.js"></script>
+<script defer src="../assets/app.js"></script>
+</head>
+<body data-preset="merge" data-option="" class="web">
+<header><div class="wrap bar">
+  <a class="brand" href="../es/index.html"><img width="37" height="37" alt="" src="../assets/logo.svg"><span>Snap<b>PDF</b></span></a>
+  <a class="nav" href="#tools">Herramientas PDF<svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+  <div class="privacy"><svg class="ic shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-3.6 8-11V5l-8-3-8 3v6c0 7.4 8 11 8 11ZM8.6 11.4l2.3 2.4 4.8-5"/></svg>100 % local · Sin subidas</div>
+  <button class="plain guide" id="guide"><svg class="ic help" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 5 2.2q-2 1-2 2.8m0 3h.01"/></svg>Cómo funciona</button>
+  <details class="languages"><summary aria-label="Idioma"><svg class="ic globe" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q-8 10 0 20 8-10 0-20Z"/></svg>Español<svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div><a lang="en" href="../index.html">English</a><a lang="es" href="../es/index.html">Español</a><a lang="fr" href="../fr/index.html">Français</a><a lang="de" href="../de/index.html">Deutsch</a><a lang="ja" href="../ja/index.html">日本語</a></div></details>
+  </div></header>
+<main class="wrap">
+  <div class="intro"><h1>Estudio PDF sin conexión</h1><p>Combina, divide y organiza PDF o convierte imágenes en páginas sin subir tus archivos.</p></div>
+  <div class="bench">
+  <section class="work">
+    <div id="drop"><img src="../assets/stack.svg" width="172" height="126" alt="">
+      <div><h2>Arrastra aquí tus PDF o imágenes</h2>
+      <div class="actions">
+        <input hidden type="file" id="files" accept="application/pdf,image/png,image/jpeg,.jpg,.jpeg,.png,.pdf" multiple>
+        <button class="primary" id="choose"><svg class="ic choose" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8V6q0-2 2-2h5l2 3h9q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM12 10v7m-3.5-3.5h7"/></svg>Elegir PDF o imágenes</button>
+        <button id="sample"><svg class="ic sample" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h7l4 4v10H9ZM15 3v5h5M5 7H4v14h11v-1M12 11h5m-5 3h3"/></svg>Probar 2 PDF de ejemplo</button>
+      </div></div>
+    </div>
+    <p role="alert" id="notice" hidden></p>
+    <div class="deckTitle"><h2><svg class="ic deck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v7H3ZM14 4h7v7h-7ZM3 15h7v6H3ZM14 15h7v6h-7Z"/></svg>Panel de páginas<span id="count">0</span></h2>
+      <button class="plain" id="all" disabled>Seleccionar todo</button><button class="plain" id="clear" disabled><svg class="ic delete" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 5v6m4-6v6"/></svg>Borrar todo</button>
+    </div>
+    <div id="empty" class="panel"><div class="ghost"><i></i><i></i><i></i></div>
+      <h3>Aquí aparecerán tus páginas</h3><p>Arrastra las tarjetas o usa las flechas para cambiar el orden.</p></div>
+    <div id="deck"></div>
+  </section>
+  <aside class="panel controls" id="controls">
+    <details open class="operation"><summary><svg class="ic mode" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Modo de operación<svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts">
+    <select id="mode" aria-label="Modo de operación"><option value="merge" selected>Combinar y organizar</option><option value="split">Dividir o extraer páginas</option><option value="images">Imágenes a PDF</option><option value="mark">Marca de agua y numeración</option><option value="clean">Eliminar metadatos</option></select></div></details>
+    <details id="panel-split" ><summary><svg class="ic split" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v18H3Zm11 0h7v18h-7Z"/></svg>Dividir y extraer<span class="dot" hidden></span><svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts">
+    <label>Dividir por<select id="split"><option value="range">Rango de páginas</option><option value="every">Dividir cada N páginas</option><option value="single">Cada página por separado</option></select></label>
+    <div id="ranges"><label>Rango de páginas<input id="range" type="text" placeholder="1-3, 5, 7-9" aria-describedby="rangeHint"></label><p id="rangeHint">Usa las posiciones del panel o deja el campo vacío para usar la selección. Cambiar la selección borra el rango.</p></div>
+    <label hidden id="each">Páginas por PDF<input type="number" id="every" value="2" min="1" step="1"></label></div></details><details id="panel-images" ><summary><svg class="ic images" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 17l5-5 4 4 4-6 5 6M11 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/></svg>Imágenes a PDF<span class="dot" hidden></span><svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts">
+    <label>Tamaño de página<select id="paper"><option value="fit" selected>Ajustar a la imagen</option><option value="A4">A4</option><option value="letter">Carta EE. UU.</option></select></label>
+    <div class="pair"><label>Margen<select id="margin"><option value="none" selected>Ninguno</option><option value="small">Pequeño</option><option value="medium">Mediano</option></select></label>
+    <label>Orientación<select id="orientation"><option value="auto">Automática</option><option value="portrait">Vertical</option><option value="landscape">Horizontal</option></select></label></div><p>Solo para páginas JPG y PNG.</p></div></details><details id="panel-mark" ><summary><svg class="ic mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M4 17v-2q0-2 2-2h2q2 0 2-2c0-2-2-3-2-5a4 4 0 0 1 8 0c0 2-2 3-2 5q0 2 2 2h2q2 0 2 2v2Z"/></svg>Marca de agua y numeración<span class="dot" hidden></span><svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts">
+    <label class="toggle"><input type="checkbox" id="watermark" >Marca de agua de texto</label>
+    <div class="sub" id="stamp" hidden>
+      <input type="text" id="text" maxlength="100" aria-label="Marca de agua de texto" value="BORRADOR">
+      <div class="pair"><label>Posición<select id="position"><option value="diagonal">Diagonal</option><option value="footer">Pie de página</option></select></label><label>Color<select id="color"><option value="gray">Gris</option><option value="red">Rojo</option><option value="blue">Azul</option></select></label></div>
+      <div class="pair"><label>Tamaño (pt)<input type="number" id="size" min="6" max="200" value="48"></label>
+      <label>Opacidad <output id="percent">24%</output><input type="range" id="opacity" min="1" max="100" value="24"></label></div>
+    </div>
+    <label class="toggle"><input type="checkbox" id="numbers" >Numeración</label>
+    <div class="pair" id="numberOpts" hidden><label>Formato de número<select id="format"><option value="compact">1 / N</option><option value="long">Page 1 of N</option></select></label><label>Alineación<select id="align"><option value="center">Centro inferior</option><option value="bottomRight">Abajo a la derecha</option></select></label></div></div></details><details id="panel-clean" ><summary><svg class="ic clean" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14q1 0 1 1v9q0 1-1 1H5q-1 0-1-1v-9q0-1 1-1ZM7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg>Privacidad y metadatos<span class="dot" hidden></span><svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts"><label class="toggle"><input type="checkbox" id="strip" >Eliminar metadatos del PDF</label><p>Título, autor, creador, productor y fechas. El contenido visible permanece.</p></div></details>
+    <section class="export">
+    <label>Nombre del archivo<span class="name"><input id="filename" value="SnapPDF" maxlength="90"><span id="suffix">.pdf</span></span></label>
+    <div class="stats" aria-live="polite">
+      <span>Páginas seleccionadas<strong id="selected">0</strong></span>
+      <span>Archivos de origen<strong id="sources">0</strong></span>
+      <span>Resultado<strong id="action">—</strong></span>
+    </div>
+    <p role="alert" id="error" hidden></p>
+    <button class="primary" id="save" disabled><svg class="ic save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span id="download">Descargar PDF</span></button>
+    <p id="status" role="status"></p>
+    </section></aside>
+  </div>
+  <section class="info"><div id="tools"><h2>Herramientas PDF</h2><div class="links"><a href="../es/merge-pdf-offline/index.html">Combinar PDF sin conexión</a><a href="../es/split-pdf-pages-offline/index.html">Dividir páginas de PDF</a><a href="../es/jpg-to-pdf-offline/index.html">Pasar JPG a PDF sin conexión</a><a href="../es/remove-pdf-metadata/index.html">Eliminar metadatos de PDF</a></div></div>
+    <div class="faq"><h2>Preguntas frecuentes</h2><article><h3>¿Cómo empiezo?</h3><p>Prueba los dos PDF de ejemplo, mueve una tarjeta y descarga el resultado.</p></article><article><h3>¿Puedo mezclar formatos?</h3><p>Sí. Puedes intercalar fotos JPG o PNG entre las páginas de tus PDF.</p></article><article><h3>¿Se envían mis archivos?</h3><p>El navegador procesa todo localmente. Tras cargar el estudio puedes desconectarte.</p></article><article><h3>¿Puedo abrir un PDF protegido?</h3><p>Usa una copia sin contraseña. El estudio no elimina el cifrado.</p></article></div></section>
+</main>
+<footer class="wrap"><a href="../es/index.html">SnapPDF</a>
+    <a href="../privacy/index.html">Privacidad</a><a href="../terms/index.html">Condiciones</a><a href="../about/index.html">Acerca de</a>
+    <a href="../assets/NOTICE.txt">MIT</a></footer>
+<dialog id="help"><form method="dialog"><button aria-label="Cerrar" class="plain"><svg class="ic close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form><h2>Cómo funciona</h2><ol><li>Elige PDF, JPG o PNG, o prueba dos ejemplos.</li><li>Marca las páginas necesarias, arrástralas para ordenarlas y elige la operación y los ajustes.</li><li>Descarga un PDF o ZIP nuevo. Los originales no cambian.</li></ol></dialog>
+<template id="buttons"><svg class="ic grip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.1M15 6h.1M9 12h.1m5.9 0h.1M9 18h.1m5.9 0h.1"/></svg><svg class="ic check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg><svg class="ic left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v6h-6m6 0a9 9 0 1 0-2 8"/></svg><svg class="ic up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><svg class="ic down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg><svg class="ic duplicate" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9ZM5 15H3V3h12v2"/></svg><svg class="ic delete" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 5v6m4-6v6"/></svg></template>
+<script type="application/json" id="strings">{"privacy":"100 % local · Sin subidas","guide":"Cómo funciona","tools":"Herramientas PDF","language":"Idioma","drop":"Arrastra aquí tus PDF o imágenes","choose":"Elegir PDF o imágenes","sample":"Probar 2 PDF de ejemplo","deck":"Panel de páginas","selectAll":"Seleccionar todo","deselectAll":"Anular selección","clear":"Borrar todo","emptyHeading":"Aquí aparecerán tus páginas","hint":"Arrastra las tarjetas o usa las flechas para cambiar el orden.","left":"Girar a la izquierda","right":"Girar a la derecha","up":"Subir","down":"Bajar","duplicate":"Duplicar","delete":"Eliminar","select":"Seleccionar","deselect":"Deseleccionar","page":"Página","mode":"Modo de operación","merge":"Combinar y organizar","split":"Dividir o extraer páginas","images":"Imágenes a PDF","mark":"Marca de agua y numeración","clean":"Eliminar metadatos","splitOptions":"Dividir y extraer","splitBy":"Dividir por","range":"Rango de páginas","every":"Dividir cada N páginas","single":"Cada página por separado","quantity":"Páginas por PDF","rangeHint":"Usa las posiciones del panel o deja el campo vacío para usar la selección. Cambiar la selección borra el rango.","paper":"Tamaño de página","fit":"Ajustar a la imagen","letter":"Carta EE. UU.","margin":"Margen","none":"Ninguno","small":"Pequeño","medium":"Mediano","orientation":"Orientación","auto":"Automática","portrait":"Vertical","landscape":"Horizontal","imageHint":"Solo para páginas JPG y PNG.","watermark":"Marca de agua de texto","draft":"BORRADOR","diagonal":"Diagonal","footer":"Pie de página","position":"Posición","color":"Color","gray":"Gris","red":"Rojo","blue":"Azul","size":"Tamaño (pt)","opacity":"Opacidad","numbers":"Numeración","format":"Formato de número","align":"Alineación","center":"Centro inferior","bottomRight":"Abajo a la derecha","metadata":"Privacidad y metadatos","strip":"Eliminar metadatos del PDF","stripHint":"Título, autor, creador, productor y fechas. El contenido visible permanece.","filename":"Nombre del archivo","selected":"Páginas seleccionadas","sources":"Archivos de origen","output":"Resultado","download":"Descargar","empty":"Elige archivos o prueba los PDF de ejemplo.","unselected":"Selecciona al menos una página.","syntax":"Escribe un rango como 1-3, 5, 7-9.","bounds":"Usa números entre 1 y {n}.","backwards":"Empieza cada rango por el número menor.","invalidN":"Usa un número entero de páginas mayor que cero.","encrypted":"PDF protegido. Elige una copia sin contraseña.","corrupt":"No se pudo abrir. Elige un PDF, JPG o PNG válido.","failed":"Error de exportación. Revisa los archivos o usa menos páginas.","loading":"Leyendo archivos…","saving":"Preparando descarga…","saved":"Descarga iniciada","faq":"Preguntas frecuentes","close":"Cerrar","step1":"Elige PDF, JPG o PNG, o prueba dos ejemplos.","step2":"Marca las páginas necesarias, arrástralas para ordenarlas y elige la operación y los ajustes.","step3":"Descarga un PDF o ZIP nuevo. Los originales no cambian.","privacyLink":"Privacidad","terms":"Condiciones","about":"Acerca de"}</script>
+</body></html>

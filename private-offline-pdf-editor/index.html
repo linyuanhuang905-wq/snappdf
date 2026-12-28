@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; style-src 'self'; img-src 'self' blob: data:; font-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private offline PDF editor | SnapPDF</title>
+<meta name="description" content="Edit the order, rotation and labels of PDF pages entirely within your browser.">
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="canonical" href="https://linyuanhuang905-wq.github.io/snappdf/private-offline-pdf-editor/">
+<meta property="og:title" content="Private offline PDF editor | SnapPDF">
+<meta property="og:description" content="Edit the order, rotation and labels of PDF pages entirely within your browser.">
+<meta property="og:url" content="https://linyuanhuang905-wq.github.io/snappdf/private-offline-pdf-editor/">
+<meta property="og:type" content="website">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SnapPDF","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","url":"https://linyuanhuang905-wq.github.io/snappdf/private-offline-pdf-editor/","description":"Edit the order, rotation and labels of PDF pages entirely within your browser."},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Can I edit paragraphs in a PDF?","acceptedAnswer":{"@type":"Answer","text":"The studio works at page level. It can add labels and page numbers but cannot rewrite existing text."}},{"@type":"Question","name":"Does it keep a history?","acceptedAnswer":{"@type":"Answer","text":"There is no saved project history. Closing or reloading the studio clears the working deck."}},{"@type":"Question","name":"Do my files leave this device?","acceptedAnswer":{"@type":"Answer","text":"SnapPDF processes files in this tab without uploads. After the studio loads, you can disconnect and keep working."}},{"@type":"Question","name":"Can I open a password-protected PDF?","acceptedAnswer":{"@type":"Answer","text":"Use an unlocked copy. The studio does not request passwords or remove encryption."}}]}]}</script>
+<script defer src="../assets/pdf-lib.min.js"></script>
+<script defer src="../assets/jszip.min.js"></script>
+<script defer src="../assets/engine.js"></script>
+<script defer src="../assets/samples.js"></script>
+<script defer src="../assets/app.js"></script>
+</head>
+<body data-preset="merge" data-option="" class="web">
+<header><div class="wrap bar">
+  <a class="brand" href="../index.html"><img width="37" height="37" alt="" src="../assets/logo.svg"><span>Snap<b>PDF</b></span></a>
+  <a class="nav" href="#tools">PDF tools<svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+  <div class="privacy"><svg class="ic shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-3.6 8-11V5l-8-3-8 3v6c0 7.4 8 11 8 11ZM8.6 11.4l2.3 2.4 4.8-5"/></svg>100% Local · No Upload</div>
+  <button class="plain guide" id="guide"><svg class="ic help" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 5 2.2q-2 1-2 2.8m0 3h.01"/></svg>How it works</button>
+  <details class="languages"><summary aria-label="Language"><svg class="ic globe" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q-8 10 0 20 8-10 0-20Z"/></svg>English<svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div><a lang="en" href="../index.html">English</a><a lang="es" href="../es/index.html">Español</a><a lang="fr" href="../fr/index.html">Français</a><a lang="de" href="../de/index.html">Deutsch</a><a lang="ja" href="../ja/index.html">日本語</a></div></details>
+  </div></header>
+<main class="wrap">
+  <div class="intro"><h1>Private offline PDF editor</h1><p>Edit the order, rotation and labels of PDF pages entirely within your browser.</p></div>
+  <div class="bench">
+  <section class="work">
+    <div id="drop"><img src="../assets/stack.svg" width="172" height="126" alt="">
+      <div><h2>Drop PDFs or images here</h2>
+      <div class="actions">
+        <input hidden type="file" id="files" accept="application/pdf,image/png,image/jpeg,.jpg,.jpeg,.png,.pdf" multiple>
+        <button class="primary" id="choose"><svg class="ic choose" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8V6q0-2 2-2h5l2 3h9q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM12 10v7m-3.5-3.5h7"/></svg>Choose PDFs / Images</button>
+        <button id="sample"><svg class="ic sample" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h7l4 4v10H9ZM15 3v5h5M5 7H4v14h11v-1M12 11h5m-5 3h3"/></svg>Try 2 Sample PDFs</button>
+      </div></div>
+    </div>
+    <p role="alert" id="notice" hidden></p>
+    <div class="deckTitle"><h2><svg class="ic deck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v7H3ZM14 4h7v7h-7ZM3 15h7v6H3ZM14 15h7v6h-7Z"/></svg>Page Deck<span id="count">0</span></h2>
+      <button class="plain" id="all" disabled>Select all</button><button class="plain" id="clear" disabled><svg class="ic delete" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 5v6m4-6v6"/></svg>Clear all</button>
+    </div>
+    <div id="empty" class="panel"><div class="ghost"><i></i><i></i><i></i></div>
+      <h3>Your pages will appear here</h3><p>Drag cards to reorder or use the arrows on each page.</p></div>
+    <div id="deck"></div>
+  </section>
+  <aside class="panel controls" id="controls">
+    <details open class="operation"><summary><svg class="ic mode" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Operation mode<svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts">
+    <select id="mode" aria-label="Operation mode"><option value="merge" selected>Merge &amp; Organize</option><option value="split">Split / Extract Pages</option><option value="images">Images to PDF</option><option value="mark">Watermark &amp; Page Numbers</option><option value="clean">Strip Metadata</option></select></div></details>
+    <details id="panel-split" ><summary><svg class="ic split" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v18H3Zm11 0h7v18h-7Z"/></svg>Split & extract<span class="dot" hidden></span><svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts">
+    <label>Split by<select id="split"><option value="range">Page range</option><option value="every">Split every N pages</option><option value="single">Every single page</option></select></label>
+    <div id="ranges"><label>Page range<input id="range" type="text" placeholder="1-3, 5, 7-9" aria-describedby="rangeHint"></label><p id="rangeHint">Use deck positions, or leave blank for checked pages. New selections clear the range.</p></div>
+    <label hidden id="each">Pages per PDF<input type="number" id="every" value="2" min="1" step="1"></label></div></details><details id="panel-images" ><summary><svg class="ic images" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 17l5-5 4 4 4-6 5 6M11 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/></svg>Images to PDF<span class="dot" hidden></span><svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts">
+    <label>Page size<select id="paper"><option value="fit" selected>Fit to image</option><option value="A4">A4</option><option value="letter">US Letter</option></select></label>
+    <div class="pair"><label>Margin<select id="margin"><option value="none" selected>None</option><option value="small">Small</option><option value="medium">Medium</option></select></label>
+    <label>Orientation<select id="orientation"><option value="auto">Auto</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label></div><p>Applies to JPG and PNG pages only.</p></div></details><details id="panel-mark" ><summary><svg class="ic mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M4 17v-2q0-2 2-2h2q2 0 2-2c0-2-2-3-2-5a4 4 0 0 1 8 0c0 2-2 3-2 5q0 2 2 2h2q2 0 2 2v2Z"/></svg>Watermark & Page Numbers<span class="dot" hidden></span><svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts">
+    <label class="toggle"><input type="checkbox" id="watermark" >Text watermark</label>
+    <div class="sub" id="stamp" hidden>
+      <input type="text" id="text" maxlength="100" aria-label="Text watermark" value="DRAFT">
+      <div class="pair"><label>Position<select id="position"><option value="diagonal">Diagonal</option><option value="footer">Footer</option></select></label><label>Color<select id="color"><option value="gray">Gray</option><option value="red">Red</option><option value="blue">Blue</option></select></label></div>
+      <div class="pair"><label>Size (pt)<input type="number" id="size" min="6" max="200" value="48"></label>
+      <label>Opacity <output id="percent">24%</output><input type="range" id="opacity" min="1" max="100" value="24"></label></div>
+    </div>
+    <label class="toggle"><input type="checkbox" id="numbers" >Page numbers</label>
+    <div class="pair" id="numberOpts" hidden><label>Number format<select id="format"><option value="compact">1 / N</option><option value="long">Page 1 of N</option></select></label><label>Alignment<select id="align"><option value="center">Bottom center</option><option value="bottomRight">Bottom right</option></select></label></div></div></details><details id="panel-clean" ><summary><svg class="ic clean" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14q1 0 1 1v9q0 1-1 1H5q-1 0-1-1v-9q0-1 1-1ZM7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg>Privacy & metadata<span class="dot" hidden></span><svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts"><label class="toggle"><input type="checkbox" id="strip" >Strip PDF metadata</label><p>Title, author, creator, producer and dates. Visible content remains.</p></div></details>
+    <section class="export">
+    <label>Output filename<span class="name"><input id="filename" value="SnapPDF" maxlength="90"><span id="suffix">.pdf</span></span></label>
+    <div class="stats" aria-live="polite">
+      <span>Selected pages<strong id="selected">0</strong></span>
+      <span>Source files<strong id="sources">0</strong></span>
+      <span>Output<strong id="action">—</strong></span>
+    </div>
+    <p role="alert" id="error" hidden></p>
+    <button class="primary" id="save" disabled><svg class="ic save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span id="download">Download PDF</span></button>
+    <p id="status" role="status"></p>
+    </section></aside>
+  </div>
+  <section class="info"><div id="tools"><h2>PDF tools</h2><div class="links"><a href="../index.html">Offline PDF studio</a><a href="../merge-pdf-offline/index.html">Merge PDF files offline</a><a href="../split-pdf-pages-offline/index.html">Split PDF pages offline</a><a href="../jpg-to-pdf-offline/index.html">Convert JPG to PDF offline</a><a href="../remove-pdf-metadata/index.html">Remove PDF metadata</a><a href="../extract-pdf-pages/index.html">Extract pages from a PDF</a><a href="../delete-pdf-pages/index.html">Delete pages from a PDF</a><a href="../reorder-pdf-pages/index.html">Reorder PDF pages</a><a href="../rotate-pdf-pages/index.html">Rotate PDF pages</a><a href="../png-to-pdf-offline/index.html">Convert PNG to PDF offline</a><a href="../images-to-pdf-a4/index.html">Make an A4 PDF from images</a><a href="../add-watermark-to-pdf/index.html">Add a watermark to a PDF</a><a href="../add-page-numbers-to-pdf/index.html">Add page numbers to a PDF</a><a href="../merge-invoices-to-pdf/index.html">Merge invoices into one PDF</a><a href="../split-pdf-into-single-pages/index.html">Split a PDF into single pages</a><a href="../combine-pdf-for-email/index.html">Combine PDFs for email</a></div></div>
+    <div class="faq"><h2>Frequently asked questions</h2><article><h3>Can I edit paragraphs in a PDF?</h3><p>The studio works at page level. It can add labels and page numbers but cannot rewrite existing text.</p></article><article><h3>Does it keep a history?</h3><p>There is no saved project history. Closing or reloading the studio clears the working deck.</p></article><article><h3>Do my files leave this device?</h3><p>SnapPDF processes files in this tab without uploads. After the studio loads, you can disconnect and keep working.</p></article><article><h3>Can I open a password-protected PDF?</h3><p>Use an unlocked copy. The studio does not request passwords or remove encryption.</p></article></div></section>
+</main>
+<footer class="wrap"><a href="../index.html">SnapPDF</a>
+    <a href="../privacy/index.html">Privacy</a><a href="../terms/index.html">Terms</a><a href="../about/index.html">About</a>
+    <a href="../assets/NOTICE.txt">MIT</a></footer>
+<dialog id="help"><form method="dialog"><button aria-label="Close" class="plain"><svg class="ic close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form><h2>How it works</h2><ol><li>Choose PDFs, JPGs or PNGs, or try two sample files.</li><li>Check the pages you need. Drag to sort, then choose the operation and settings.</li><li>Download a new PDF or ZIP. Your original files stay unchanged.</li></ol></dialog>
+<template id="buttons"><svg class="ic grip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.1M15 6h.1M9 12h.1m5.9 0h.1M9 18h.1m5.9 0h.1"/></svg><svg class="ic check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg><svg class="ic left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v6h-6m6 0a9 9 0 1 0-2 8"/></svg><svg class="ic up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><svg class="ic down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg><svg class="ic duplicate" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9ZM5 15H3V3h12v2"/></svg><svg class="ic delete" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 5v6m4-6v6"/></svg></template>
+<script type="application/json" id="strings">{"privacy":"100% Local · No Upload","guide":"How it works","tools":"PDF tools","language":"Language","drop":"Drop PDFs or images here","choose":"Choose PDFs / Images","sample":"Try 2 Sample PDFs","deck":"Page Deck","selectAll":"Select all","deselectAll":"Deselect all","clear":"Clear all","emptyHeading":"Your pages will appear here","hint":"Drag cards to reorder or use the arrows on each page.","left":"Rotate left","right":"Rotate right","up":"Move up","down":"Move down","duplicate":"Duplicate","delete":"Delete","select":"Select","deselect":"Deselect","page":"Page","mode":"Operation mode","merge":"Merge & Organize","split":"Split / Extract Pages","images":"Images to PDF","mark":"Watermark & Page Numbers","clean":"Strip Metadata","splitOptions":"Split & extract","splitBy":"Split by","range":"Page range","every":"Split every N pages","single":"Every single page","quantity":"Pages per PDF","rangeHint":"Use deck positions, or leave blank for checked pages. New selections clear the range.","paper":"Page size","fit":"Fit to image","letter":"US Letter","margin":"Margin","none":"None","small":"Small","medium":"Medium","orientation":"Orientation","auto":"Auto","portrait":"Portrait","landscape":"Landscape","imageHint":"Applies to JPG and PNG pages only.","watermark":"Text watermark","draft":"DRAFT","diagonal":"Diagonal","footer":"Footer","position":"Position","color":"Color","gray":"Gray","red":"Red","blue":"Blue","size":"Size (pt)","opacity":"Opacity","numbers":"Page numbers","format":"Number format","align":"Alignment","center":"Bottom center","bottomRight":"Bottom right","metadata":"Privacy & metadata","strip":"Strip PDF metadata","stripHint":"Title, author, creator, producer and dates. Visible content remains.","filename":"Output filename","selected":"Selected pages","sources":"Source files","output":"Output","download":"Download","empty":"Choose files or try the sample PDFs to begin.","unselected":"Select at least one page.","syntax":"Enter a range such as 1-3, 5, 7-9.","bounds":"Use page numbers from 1 to {n}.","backwards":"Start each range with the smaller number.","invalidN":"Use a whole number of pages greater than zero.","encrypted":"Password-protected PDF. Choose an unlocked copy.","corrupt":"Cannot open this file. Choose a valid PDF, JPG or PNG.","failed":"Export failed. Check the files or try fewer pages.","loading":"Reading files…","saving":"Preparing download…","saved":"Download started","faq":"Frequently asked questions","close":"Close","step1":"Choose PDFs, JPGs or PNGs, or try two sample files.","step2":"Check the pages you need. Drag to sort, then choose the operation and settings.","step3":"Download a new PDF or ZIP. Your original files stay unchanged.","privacyLink":"Privacy","terms":"Terms","about":"About"}</script>
+</body></html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; style-src 'self'; img-src 'self' blob: data:; font-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF-Metadaten entfernen | SnapPDF</title>
+<meta name="description" content="Speichere eine Kopie ohne Titel, Autor, Ersteller, Produzent und Datumsangaben.">
+<link rel="icon" href="../../assets/logo.svg">
+<link rel="stylesheet" href="../../assets/studio.css">
+<link rel="canonical" href="https://linyuanhuang905-wq.github.io/snappdf/de/remove-pdf-metadata/">
+<meta property="og:title" content="PDF-Metadaten entfernen | SnapPDF">
+<meta property="og:description" content="Speichere eine Kopie ohne Titel, Autor, Ersteller, Produzent und Datumsangaben.">
+<meta property="og:url" content="https://linyuanhuang905-wq.github.io/snappdf/de/remove-pdf-metadata/">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="https://linyuanhuang905-wq.github.io/snappdf/remove-pdf-metadata/">
+<link rel="alternate" hreflang="es" href="https://linyuanhuang905-wq.github.io/snappdf/es/remove-pdf-metadata/">
+<link rel="alternate" hreflang="fr" href="https://linyuanhuang905-wq.github.io/snappdf/fr/remove-pdf-metadata/">
+<link rel="alternate" hreflang="de" href="https://linyuanhuang905-wq.github.io/snappdf/de/remove-pdf-metadata/">
+<link rel="alternate" hreflang="ja" href="https://linyuanhuang905-wq.github.io/snappdf/ja/remove-pdf-metadata/">
+<link rel="alternate" hreflang="x-default" href="https://linyuanhuang905-wq.github.io/snappdf/remove-pdf-metadata/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SnapPDF","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"de","url":"https://linyuanhuang905-wq.github.io/snappdf/de/remove-pdf-metadata/","description":"Speichere eine Kopie ohne Titel, Autor, Ersteller, Produzent und Datumsangaben."},{"@type":"FAQPage","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Was wird entfernt?","acceptedAnswer":{"@type":"Answer","text":"Die Ausgabe enthält weder das Info-Verzeichnis des Dokuments noch XMP-Metadatenströme."}},{"@type":"Question","name":"Werden sichtbare Namen verdeckt?","acceptedAnswer":{"@type":"Answer","text":"Nein. Prüfe Text, Bilder und Anmerkungen vor der Weitergabe."}},{"@type":"Question","name":"Verlassen Dateien mein Gerät?","acceptedAnswer":{"@type":"Answer","text":"Die Verarbeitung erfolgt im Tab. Nach dem Laden kannst du offline weiterarbeiten."}},{"@type":"Question","name":"Kann ich geschützte PDFs öffnen?","acceptedAnswer":{"@type":"Answer","text":"Verwende eine entsperrte Kopie. Das Studio hebt keine Verschlüsselung auf."}}]}]}</script>
+<script defer src="../../assets/pdf-lib.min.js"></script>
+<script defer src="../../assets/jszip.min.js"></script>
+<script defer src="../../assets/engine.js"></script>
+<script defer src="../../assets/samples.js"></script>
+<script defer src="../../assets/app.js"></script>
+</head>
+<body data-preset="clean" data-option="" class="web">
+<header><div class="wrap bar">
+  <a class="brand" href="../../de/index.html"><img width="37" height="37" alt="" src="../../assets/logo.svg"><span>Snap<b>PDF</b></span></a>
+  <a class="nav" href="#tools">PDF-Werkzeuge<svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+  <div class="privacy"><svg class="ic shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-3.6 8-11V5l-8-3-8 3v6c0 7.4 8 11 8 11ZM8.6 11.4l2.3 2.4 4.8-5"/></svg>100 % lokal · Kein Upload</div>
+  <button class="plain guide" id="guide"><svg class="ic help" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 5 2.2q-2 1-2 2.8m0 3h.01"/></svg>Anleitung</button>
+  <details class="languages"><summary aria-label="Sprache"><svg class="ic globe" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q-8 10 0 20 8-10 0-20Z"/></svg>Deutsch<svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div><a lang="en" href="../../remove-pdf-metadata/index.html">English</a><a lang="es" href="../../es/remove-pdf-metadata/index.html">Español</a><a lang="fr" href="../../fr/remove-pdf-metadata/index.html">Français</a><a lang="de" href="../../de/remove-pdf-metadata/index.html">Deutsch</a><a lang="ja" href="../../ja/remove-pdf-metadata/index.html">日本語</a></div></details>
+  </div></header>
+<main class="wrap">
+  <div class="intro"><h1>PDF-Metadaten entfernen</h1><p>Speichere eine Kopie ohne Titel, Autor, Ersteller, Produzent und Datumsangaben.</p></div>
+  <div class="bench">
+  <section class="work">
+    <div id="drop"><img src="../../assets/stack.svg" width="172" height="126" alt="">
+      <div><h2>PDFs oder Bilder hier ablegen</h2>
+      <div class="actions">
+        <input hidden type="file" id="files" accept="application/pdf,image/png,image/jpeg,.jpg,.jpeg,.png,.pdf" multiple>
+        <button class="primary" id="choose"><svg class="ic choose" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8V6q0-2 2-2h5l2 3h9q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM12 10v7m-3.5-3.5h7"/></svg>PDFs / Bilder wählen</button>
+        <button id="sample"><svg class="ic sample" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h7l4 4v10H9ZM15 3v5h5M5 7H4v14h11v-1M12 11h5m-5 3h3"/></svg>2 Beispiel-PDFs testen</button>
+      </div></div>
+    </div>
+    <p role="alert" id="notice" hidden></p>
+    <div class="deckTitle"><h2><svg class="ic deck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v7H3ZM14 4h7v7h-7ZM3 15h7v6H3ZM14 15h7v6h-7Z"/></svg>Seitenübersicht<span id="count">0</span></h2>
+      <button class="plain" id="all" disabled>Alle auswählen</button><button class="plain" id="clear" disabled><svg class="ic delete" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 5v6m4-6v6"/></svg>Alle entfernen</button>
+    </div>
+    <div id="empty" class="panel"><div class="ghost"><i></i><i></i><i></i></div>
+      <h3>Hier erscheinen deine Seiten</h3><p>Ziehe die Karten oder nutze die Pfeile zum Sortieren.</p></div>
+    <div id="deck"></div>
+  </section>
+  <aside class="panel controls" id="controls">
+    <details open class="operation"><summary><svg class="ic mode" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Arbeitsmodus<svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts">
+    <select id="mode" aria-label="Arbeitsmodus"><option value="merge">Verbinden und sortieren</option><option value="split">Teilen / Seiten extrahieren</option><option value="images">Bilder in PDF</option><option value="mark">Wasserzeichen und Seitenzahlen</option><option value="clean" selected>Metadaten entfernen</option></select></div></details>
+    <details id="panel-split" ><summary><svg class="ic split" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v18H3Zm11 0h7v18h-7Z"/></svg>Teilen und extrahieren<span class="dot" hidden></span><svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts">
+    <label>Aufteilung<select id="split"><option value="range">Seitenbereich</option><option value="every">Alle N Seiten teilen</option><option value="single">Jede Seite einzeln</option></select></label>
+    <div id="ranges"><label>Seitenbereich<input id="range" type="text" placeholder="1-3, 5, 7-9" aria-describedby="rangeHint"></label><p id="rangeHint">Positionen aus der Übersicht eingeben oder für markierte Seiten leer lassen. Eine neue Auswahl löscht die Eingabe.</p></div>
+    <label hidden id="each">Seiten pro PDF<input type="number" id="every" value="2" min="1" step="1"></label></div></details><details id="panel-images" ><summary><svg class="ic images" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 17l5-5 4 4 4-6 5 6M11 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/></svg>Bilder in PDF<span class="dot" hidden></span><svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts">
+    <label>Seitengröße<select id="paper"><option value="fit" selected>An Bild anpassen</option><option value="A4">A4</option><option value="letter">US Letter</option></select></label>
+    <div class="pair"><label>Rand<select id="margin"><option value="none" selected>Keiner</option><option value="small">Klein</option><option value="medium">Mittel</option></select></label>
+    <label>Ausrichtung<select id="orientation"><option value="auto">Automatisch</option><option value="portrait">Hochformat</option><option value="landscape">Querformat</option></select></label></div><p>Nur für JPG- und PNG-Seiten.</p></div></details><details id="panel-mark" ><summary><svg class="ic mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M4 17v-2q0-2 2-2h2q2 0 2-2c0-2-2-3-2-5a4 4 0 0 1 8 0c0 2-2 3-2 5q0 2 2 2h2q2 0 2 2v2Z"/></svg>Wasserzeichen und Seitenzahlen<span class="dot" hidden></span><svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts">
+    <label class="toggle"><input type="checkbox" id="watermark" >Textwasserzeichen</label>
+    <div class="sub" id="stamp" hidden>
+      <input type="text" id="text" maxlength="100" aria-label="Textwasserzeichen" value="ENTWURF">
+      <div class="pair"><label>Position<select id="position"><option value="diagonal">Diagonal</option><option value="footer">Fußzeile</option></select></label><label>Farbe<select id="color"><option value="gray">Grau</option><option value="red">Rot</option><option value="blue">Blau</option></select></label></div>
+      <div class="pair"><label>Größe (pt)<input type="number" id="size" min="6" max="200" value="48"></label>
+      <label>Deckkraft <output id="percent">24%</output><input type="range" id="opacity" min="1" max="100" value="24"></label></div>
+    </div>
+    <label class="toggle"><input type="checkbox" id="numbers" >Seitenzahlen</label>
+    <div class="pair" id="numberOpts" hidden><label>Zahlenformat<select id="format"><option value="compact">1 / N</option><option value="long">Page 1 of N</option></select></label><label>Ausrichtung<select id="align"><option value="center">Unten mittig</option><option value="bottomRight">Unten rechts</option></select></label></div></div></details><details id="panel-clean" open><summary><svg class="ic clean" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14q1 0 1 1v9q0 1-1 1H5q-1 0-1-1v-9q0-1 1-1ZM7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg>Datenschutz und Metadaten<span class="dot" hidden></span><svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts"><label class="toggle"><input type="checkbox" id="strip" checked>PDF-Metadaten entfernen</label><p>Titel, Autor, Ersteller, Produzent und Datumsangaben. Sichtbarer Inhalt bleibt erhalten.</p></div></details>
+    <section class="export">
+    <label>Dateiname<span class="name"><input id="filename" value="SnapPDF" maxlength="90"><span id="suffix">.pdf</span></span></label>
+    <div class="stats" aria-live="polite">
+      <span>Ausgewählte Seiten<strong id="selected">0</strong></span>
+      <span>Quelldateien<strong id="sources">0</strong></span>
+      <span>Ausgabe<strong id="action">—</strong></span>
+    </div>
+    <p role="alert" id="error" hidden></p>
+    <button class="primary" id="save" disabled><svg class="ic save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span id="download">Herunterladen PDF</span></button>
+    <p id="status" role="status"></p>
+    </section></aside>
+  </div>
+  <section class="info"><div id="tools"><h2>PDF-Werkzeuge</h2><div class="links"><a href="../../de/index.html">PDF-Studio für den Offline-Einsatz</a><a href="../../de/merge-pdf-offline/index.html">PDFs offline zusammenfügen</a><a href="../../de/split-pdf-pages-offline/index.html">PDF offline teilen</a><a href="../../de/jpg-to-pdf-offline/index.html">JPG offline in PDF umwandeln</a></div></div>
+    <div class="faq"><h2>Häufige Fragen</h2><article><h3>Was wird entfernt?</h3><p>Die Ausgabe enthält weder das Info-Verzeichnis des Dokuments noch XMP-Metadatenströme.</p></article><article><h3>Werden sichtbare Namen verdeckt?</h3><p>Nein. Prüfe Text, Bilder und Anmerkungen vor der Weitergabe.</p></article><article><h3>Verlassen Dateien mein Gerät?</h3><p>Die Verarbeitung erfolgt im Tab. Nach dem Laden kannst du offline weiterarbeiten.</p></article><article><h3>Kann ich geschützte PDFs öffnen?</h3><p>Verwende eine entsperrte Kopie. Das Studio hebt keine Verschlüsselung auf.</p></article></div></section>
+</main>
+<footer class="wrap"><a href="../../de/index.html">SnapPDF</a>
+    <a href="../../privacy/index.html">Datenschutz</a><a href="../../terms/index.html">Nutzungsbedingungen</a><a href="../../about/index.html">Über uns</a>
+    <a href="../../assets/NOTICE.txt">MIT</a></footer>
+<dialog id="help"><form method="dialog"><button aria-label="Schließen" class="plain"><svg class="ic close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form><h2>Anleitung</h2><ol><li>PDFs, JPGs oder PNGs auswählen oder zwei Beispiele testen.</li><li>Seiten markieren, durch Ziehen sortieren und die gewünschte Funktion einstellen.</li><li>Eine neue PDF- oder ZIP-Datei herunterladen. Die Originale bleiben unverändert.</li></ol></dialog>
+<template id="buttons"><svg class="ic grip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.1M15 6h.1M9 12h.1m5.9 0h.1M9 18h.1m5.9 0h.1"/></svg><svg class="ic check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg><svg class="ic left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v6h-6m6 0a9 9 0 1 0-2 8"/></svg><svg class="ic up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><svg class="ic down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg><svg class="ic duplicate" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9ZM5 15H3V3h12v2"/></svg><svg class="ic delete" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 5v6m4-6v6"/></svg></template>
+<script type="application/json" id="strings">{"privacy":"100 % lokal · Kein Upload","guide":"Anleitung","tools":"PDF-Werkzeuge","language":"Sprache","drop":"PDFs oder Bilder hier ablegen","choose":"PDFs / Bilder wählen","sample":"2 Beispiel-PDFs testen","deck":"Seitenübersicht","selectAll":"Alle auswählen","deselectAll":"Auswahl aufheben","clear":"Alle entfernen","emptyHeading":"Hier erscheinen deine Seiten","hint":"Ziehe die Karten oder nutze die Pfeile zum Sortieren.","left":"Nach links drehen","right":"Nach rechts drehen","up":"Nach oben","down":"Nach unten","duplicate":"Duplizieren","delete":"Löschen","select":"Auswählen","deselect":"Abwählen","page":"Seite","mode":"Arbeitsmodus","merge":"Verbinden und sortieren","split":"Teilen / Seiten extrahieren","images":"Bilder in PDF","mark":"Wasserzeichen und Seitenzahlen","clean":"Metadaten entfernen","splitOptions":"Teilen und extrahieren","splitBy":"Aufteilung","range":"Seitenbereich","every":"Alle N Seiten teilen","single":"Jede Seite einzeln","quantity":"Seiten pro PDF","rangeHint":"Positionen aus der Übersicht eingeben oder für markierte Seiten leer lassen. Eine neue Auswahl löscht die Eingabe.","paper":"Seitengröße","fit":"An Bild anpassen","letter":"US Letter","margin":"Rand","none":"Keiner","small":"Klein","medium":"Mittel","orientation":"Ausrichtung","auto":"Automatisch","portrait":"Hochformat","landscape":"Querformat","imageHint":"Nur für JPG- und PNG-Seiten.","watermark":"Textwasserzeichen","draft":"ENTWURF","diagonal":"Diagonal","footer":"Fußzeile","position":"Position","color":"Farbe","gray":"Grau","red":"Rot","blue":"Blau","size":"Größe (pt)","opacity":"Deckkraft","numbers":"Seitenzahlen","format":"Zahlenformat","align":"Ausrichtung","center":"Unten mittig","bottomRight":"Unten rechts","metadata":"Datenschutz und Metadaten","strip":"PDF-Metadaten entfernen","stripHint":"Titel, Autor, Ersteller, Produzent und Datumsangaben. Sichtbarer Inhalt bleibt erhalten.","filename":"Dateiname","selected":"Ausgewählte Seiten","sources":"Quelldateien","output":"Ausgabe","download":"Herunterladen","empty":"Dateien auswählen oder Beispiele testen.","unselected":"Mindestens eine Seite auswählen.","syntax":"Einen Bereich wie 1-3, 5, 7-9 eingeben.","bounds":"Nur Seiten von 1 bis {n} angeben.","backwards":"Mit der kleineren Zahl beginnen.","invalidN":"Eine ganze Zahl größer als null eingeben.","encrypted":"Passwortgeschützte PDF. Eine entsperrte Kopie auswählen.","corrupt":"Datei unlesbar. Eine gültige PDF-, JPG- oder PNG-Datei wählen.","failed":"Export fehlgeschlagen. Dateien prüfen oder weniger Seiten wählen.","loading":"Dateien werden gelesen…","saving":"Download wird vorbereitet…","saved":"Download gestartet","faq":"Häufige Fragen","close":"Schließen","step1":"PDFs, JPGs oder PNGs auswählen oder zwei Beispiele testen.","step2":"Seiten markieren, durch Ziehen sortieren und die gewünschte Funktion einstellen.","step3":"Eine neue PDF- oder ZIP-Datei herunterladen. Die Originale bleiben unverändert.","privacyLink":"Datenschutz","terms":"Nutzungsbedingungen","about":"Über uns"}</script>
+</body></html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://linyuanhuang905-wq.github.io/snappdf/sitemap.xml
